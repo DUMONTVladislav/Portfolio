@@ -106,7 +106,7 @@ const cvPath = computed(() => (locale.value === 'en' ? '/cv-eng.pdf' : '/cv.pdf'
           :class="{ 'mobile-hidden': activeMobileTab !== 'cv' }"
         >
           <h3 class="desktop-only-title">{{ t('home.titleCv') }}</h3>
-          <iframe :key="cvPath" :src="cvPath" class="cv-viewer" :title="t('home.cvAria')"></iframe>
+          <iframe :key="cvPath" :src="cvPath" loading="lazy" class="cv-viewer" :title="t('home.cvAria')"></iframe>
           <div class="cv-actions">
             <a :href="cvPath" target="_blank" rel="noopener noreferrer" class="btn-outline">
               {{ t('home.cvOpenTab') }}
@@ -131,7 +131,6 @@ const cvPath = computed(() => (locale.value === 'en' ? '/cv-eng.pdf' : '/cv.pdf'
   box-sizing: border-box;
   max-width: 1200px;
   margin: 0 auto;
-  overflow-x: clip;
 }
 
 .hero-header {
@@ -198,7 +197,7 @@ const cvPath = computed(() => (locale.value === 'en' ? '/cv-eng.pdf' : '/cv.pdf'
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2rem;
-  overflow: hidden;
+  overflow: visible;
   height: 100%;
   min-height: 0;
 }
@@ -466,7 +465,15 @@ const cvPath = computed(() => (locale.value === 'en' ? '/cv-eng.pdf' : '/cv.pdf'
   }
 
   .desktop-only-title {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .card-display-box {

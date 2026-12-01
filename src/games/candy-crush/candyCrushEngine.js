@@ -286,9 +286,9 @@ export class CandyCrushEngine {
 
   async tour(grid, tourRef, matSize, scoreRef) {
     const frenzyB = this.frenzy(grid, matSize);
-    let dep = false;
+    let dep;
     const pos = { abs: 0, ord: 0 };
-    let direction = '';
+    let direction;
     const pointsObj = { points: 0, combo: scoreRef.combo };
 
     this.displayGrid(grid);
@@ -415,7 +415,7 @@ export class CandyCrushEngine {
     }
 
     this.clearScreen();
-    let deb = 0;
+    let deb;
     const tourRef1 = { nbTour: 6 + 4 * (matSize - 4) };
     const tourRef2 = { nbTour: tourRef1.nbTour };
     this.initGrid(grid1, matSize);

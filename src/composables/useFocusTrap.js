@@ -1,4 +1,5 @@
-import { nextTick, onUnmounted, watch } from 'vue'
+import { nextTick, onUnmounted, toValue, watch } from 'vue'
+import { useEscapeKey } from './useEscapeKey.js'
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -19,7 +20,7 @@ const getFocusableElements = (container) => {
 let activeLockCount = 0
 let savedBodyOverflow = ''
 
-const lockScroll = () => {
+export const lockScroll = () => {
   if (typeof document === 'undefined') return
   if (activeLockCount === 0) {
     savedBodyOverflow = document.body.style.overflow
@@ -28,7 +29,7 @@ const lockScroll = () => {
   activeLockCount++
 }
 
-const unlockScroll = () => {
+export const unlockScroll = () => {
   if (typeof document === 'undefined') return
   if (activeLockCount > 0) {
     activeLockCount--
@@ -39,13 +40,17 @@ const unlockScroll = () => {
 }
 
 export function useFocusTrap(containerRef, isOpen, options = {}) {
-  const { isSuspended } = options
+  const { isSuspended, onEscape } = options
   let previousFocusedElement = null
   let isLockedHere = false
 
+  if (typeof onEscape === 'function') {
+    useEscapeKey(isOpen, onEscape, { isSuspended })
+  }
+
   const onKeydown = (e) => {
     if (e.key !== 'Tab') return
-    if (!isOpen.value || isSuspended?.value) return
+    if (!toValue(isOpen) || toValue(isSuspended)) return
 
     const container = containerRef.value
     if (!container) return
@@ -75,7 +80,7 @@ export function useFocusTrap(containerRef, isOpen, options = {}) {
   }
 
   watch(
-    isOpen,
+    () => Boolean(toValue(isOpen)),
     (open) => {
       if (open) {
         previousFocusedElement = document.activeElement instanceof HTMLElement

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from '@/composables/useI18n.js';
+import { useEscapeKey } from '@/composables/useEscapeKey.js';
 
 const emit = defineEmits(['height-change'])
 
@@ -29,6 +30,7 @@ const indicatorStyle = ref({
 let isScrollingManual = false
 let manualScrollTimeout = null
 let navResizeObserver = null
+let scrollRafId = null
 
 // Quand la langue change, les libellés changent de largeur : on recalcule immédiatement la barre lumineuse et la hauteur
 watch(locale, () => {
@@ -92,9 +94,7 @@ const onNavLeave = () => {
   updateIndicator(activeSection.value)
 }
 
-const onScroll = () => {
-  if (isScrollingManual) return
-
+const updateActiveSectionOnScroll = () => {
   const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0
   const scrollHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)
   const atBottom = window.innerHeight + scrollTop >= scrollHeight - 60
@@ -122,6 +122,16 @@ const onScroll = () => {
   }
 }
 
+const onScroll = () => {
+  if (isScrollingManual || scrollRafId !== null) return
+  scrollRafId = requestAnimationFrame(() => {
+    scrollRafId = null
+    if (!isScrollingManual) {
+      updateActiveSectionOnScroll()
+    }
+  })
+}
+
 const onResize = () => {
   reportHeight()
   if (window.innerWidth > 868) {
@@ -136,11 +146,9 @@ const onDocumentClick = (e) => {
   }
 }
 
-const onKeydown = (e) => {
-  if (e.key === 'Escape' && isMenuOpen.value) {
-    isMenuOpen.value = false
-  }
-}
+useEscapeKey(isMenuOpen, () => {
+  isMenuOpen.value = false
+})
 
 onMounted(() => {
   reportHeight()
@@ -159,7 +167,6 @@ onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
   document.body.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
 })
 
 onUnmounted(() => {
@@ -168,8 +175,11 @@ onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
   document.body.removeEventListener('scroll', onScroll)
   document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
   clearTimeout(manualScrollTimeout)
+  if (scrollRafId !== null) {
+    cancelAnimationFrame(scrollRafId)
+    scrollRafId = null
+  }
 })
 </script>
 

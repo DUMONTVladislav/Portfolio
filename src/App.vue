@@ -1,5 +1,4 @@
 <script setup>
-import { ref } from 'vue'
 import AlertBanner from './components/AlertBanner.vue'
 import Home from './components/Home.vue'
 import Skills from './components/Skills.vue'
@@ -11,13 +10,12 @@ import BackgroundEffect from './components/BackgroundEffect.vue'
 import { useI18n } from './composables/useI18n.js'
 
 const { t } = useI18n()
-const bannerRef = ref(null)
 </script>
 
 <template>
   <a href="#main-content" class="skip-link">{{ t('nav.skipToContent') }}</a>
   <BackgroundEffect />
-  <AlertBanner ref="bannerRef" />
+  <AlertBanner />
   <Navbar />
   <main id="main-content" tabindex="-1">
     <Home />
