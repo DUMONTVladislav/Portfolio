@@ -1,4 +1,10 @@
 <script setup>
+/**
+ * Barre de navigation fixe (`#navbar`) :
+ * - scroll spy throttlé via `requestAnimationFrame` et indicateur lumineux animé sur desktop,
+ * - menu mobile accessible (fermeture au clic extérieur et avec `useEscapeKey`),
+ * - sélecteur de langue FR/EN et bascule de thème sombre/clair.
+ */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from '@/composables/useI18n.js';
 import { useEscapeKey } from '@/composables/useEscapeKey.js';

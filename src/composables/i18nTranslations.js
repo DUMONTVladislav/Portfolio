@@ -1,3 +1,8 @@
+/**
+ * Dictionnaires de traduction FR / EN consommés par `useI18n()`.
+ * La structure des clés doit rester synchronisée entre `fr` et `en`
+ * (avec fallback automatique vers `fr` si une clé manque côté `en`).
+ */
 export const messages = {
   fr: {
     nav: {

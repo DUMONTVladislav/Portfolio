@@ -1,4 +1,10 @@
 <script setup>
+/**
+ * Section Projets (`#projects`) :
+ * - recherche textuelle et filtrage par langages/outils,
+ * - modale de détail (`BaseModal`) avec carrousel d'images, zoom lightbox et terminal Candy Crush asynchrone,
+ * - navigation directe depuis `Skills.vue` via l'événement personnalisé `nav-to-project` ou le hash URL.
+ */
 import { useI18n } from '@/composables/useI18n.js'
 import { projectCategories } from '@/data/projects.js'
 import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref } from 'vue'

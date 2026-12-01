@@ -1,5 +1,13 @@
 import { onUnmounted, toValue, watch } from 'vue'
 
+/**
+ * Écoute la touche `Escape` sur `document` uniquement lorsque `isActive` est vrai
+ * (et non suspendu par `options.isSuspended`, utile pour les modales imbriquées).
+ *
+ * @param {import('vue').MaybeRefOrGetter<boolean>} isActive
+ * @param {(event: KeyboardEvent) => void} handler
+ * @param {{ isSuspended?: import('vue').MaybeRefOrGetter<boolean> }} [options]
+ */
 export function useEscapeKey(isActive, handler, options = {}) {
   const { isSuspended } = options
 

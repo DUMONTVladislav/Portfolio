@@ -1,3 +1,8 @@
+/**
+ * Articles du journal de bord / News.
+ * Chaque entrée fournit les champs FR (`date`, `category`, `title`, `summary`, `content`)
+ * et leurs équivalents EN (`*En`) utilisés lorsque la locale est sur `en`.
+ */
 export const newsItems = [
   {
     date: "18 Novembre 2026",

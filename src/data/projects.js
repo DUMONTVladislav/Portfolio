@@ -1,3 +1,8 @@
+/**
+ * Projets affichés dans `Projects.vue`, regroupés par origine (`universitaire`, `personnel`).
+ * Les traductions anglaises (`title`, `description`, `longDescription`) sont résolues
+ * par `id` via `en.projects.items[id]` dans `src/composables/i18nTranslations.js`.
+ */
 export const projectCategories = [
   {
     category: "Projets Universitaires",

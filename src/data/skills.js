@@ -1,3 +1,7 @@
+/**
+ * Liste des compétences affichées dans `Skills.vue` (`cursus` ou `autodidacte`).
+ * Les descriptions anglaises sont résolues via `en.skills.descriptions[name]`.
+ */
 export const skills = [
   {
     name: "Linux terminals",

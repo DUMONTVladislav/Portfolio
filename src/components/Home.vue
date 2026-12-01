@@ -1,6 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
+/**
+ * Section d'accueil (`#home`) : présentation, parcours chronologique et visionneuse de CV PDF.
+ * Bascule automatiquement entre `/cv.pdf` (FR) et `/cv-eng.pdf` (EN) selon la locale active.
+ */
 import { useI18n } from '@/composables/useI18n.js'
+import { computed, ref } from 'vue'
 
 const { locale, t } = useI18n()
 

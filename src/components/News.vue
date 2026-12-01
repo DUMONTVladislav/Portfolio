@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Section Actualités / Journal de bord (`#news`).
+ * Trie les articles par date décroissante, adapte titres/dates/catégories selon la locale
+ * et ouvre chaque article dans une modale accessible (`BaseModal`).
+ */
 import { ref, computed } from 'vue'
 import BaseModal from './BaseModal.vue'
 import { useI18n } from '@/composables/useI18n.js'

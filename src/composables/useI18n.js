@@ -48,6 +48,11 @@ watch(locale, (newVal) => {
   syncDocumentAndStorage(newVal)
 })
 
+/**
+ * Composable i18n partagé (FR / EN) avec persistance `localStorage` et fallback vers `fr`.
+ *
+ * @returns {{ locale: import('vue').Ref<'fr' | 'en'>, toggleLocale: () => void, t: (key: string, params?: Record<string, string | number>) => string }}
+ */
 export function useI18n() {
   const toggleLocale = () => {
     locale.value = locale.value === 'fr' ? 'en' : 'fr'

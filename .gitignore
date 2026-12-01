@@ -7,12 +7,35 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies & Build
 node_modules
-.DS_Store
 dist
 dist-ssr
 coverage
+.vite
+.cache
+.eslintcache
+*.tsbuildinfo
+*.timestamp-*-*.mjs
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
 *.local
+
+# OS & Temp files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.bak
+*.tmp
+*.orig
+
+# Reports (Lighthouse, etc.)
+*.report.html
+*.report.json
+localhost_*.html
 
 # Editor directories and files
 .vscode/*
@@ -24,17 +47,7 @@ coverage
 *.sln
 *.sw?
 
-*.tsbuildinfo
-
-.eslintcache
-
-# Cypress
+# Test artifacts
 /cypress/videos/
 /cypress/screenshots/
-
-# Vitest
 __screenshots__/
-
-# Vite
-*.timestamp-*-*.mjs
-.vscode/

@@ -1,4 +1,10 @@
 <script setup>
+/**
+ * Arrière-plan décoratif (`aria-hidden="true"`) affichant une grille cybernétique
+ * illuminée sous le curseur via CSS `mask-image`.
+ * Les coordonnées sont mises à jour dans `requestAnimationFrame` sans réactivité Vue,
+ * et désactivées sur appareils tactiles ou avec `prefers-reduced-motion`.
+ */
 import { ref, onMounted, onUnmounted } from 'vue'
 
 const gridRef = ref(null)

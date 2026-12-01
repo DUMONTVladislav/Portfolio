@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Composant racine du portfolio.
+ * Assemble le lien d'évitement clavier, l'arrière-plan interactif, la bannière d'alerte,
+ * la barre de navigation, le contenu principal (`<main>`) et le pied de page.
+ */
 import AlertBanner from './components/AlertBanner.vue'
 import Home from './components/Home.vue'
 import Skills from './components/Skills.vue'
