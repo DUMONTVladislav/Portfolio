@@ -1,38 +1,62 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-const mouseGridStyle = ref({
-  '--mouse-x': '50vw',
-  '--mouse-y': '50vh',
-  '--mouse-opacity': '0'
-})
+const gridRef = ref(null)
+let rafId = null
+let latestX = 0
+let latestY = 0
+let listenersAttached = false
+
+const applyMousePosition = () => {
+  rafId = null
+  const el = gridRef.value
+  if (!el) return
+  el.style.setProperty('--mouse-x', `${latestX}px`)
+  el.style.setProperty('--mouse-y', `${latestY}px`)
+  el.style.setProperty('--mouse-opacity', '1')
+}
 
 const onMouseMove = (e) => {
-  mouseGridStyle.value = {
-    '--mouse-x': `${e.clientX}px`,
-    '--mouse-y': `${e.clientY}px`,
-    '--mouse-opacity': '1'
+  latestX = e.clientX
+  latestY = e.clientY
+  if (rafId === null) {
+    rafId = requestAnimationFrame(applyMousePosition)
   }
 }
 
 const onMouseLeave = () => {
-  mouseGridStyle.value['--mouse-opacity'] = '0'
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId)
+    rafId = null
+  }
+  gridRef.value?.style.setProperty('--mouse-opacity', '0')
 }
 
 onMounted(() => {
+  const isCoarse = window.matchMedia('(pointer: coarse)').matches
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (isCoarse || prefersReduced) return
+
   window.addEventListener('mousemove', onMouseMove, { passive: true })
   document.addEventListener('mouseleave', onMouseLeave)
+  listenersAttached = true
 })
 
 onUnmounted(() => {
-  window.removeEventListener('mousemove', onMouseMove)
-  document.removeEventListener('mouseleave', onMouseLeave)
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId)
+    rafId = null
+  }
+  if (listenersAttached) {
+    window.removeEventListener('mousemove', onMouseMove)
+    document.removeEventListener('mouseleave', onMouseLeave)
+  }
 })
 </script>
 
 <template>
   <div class="background-effect-container" aria-hidden="true">
-    <div class="bg-layer cyber-grid" :style="mouseGridStyle">
+    <div ref="gridRef" class="bg-layer cyber-grid">
       <!-- Grille de base : repère subtil bien visible -->
       <div class="grid-mesh-base"></div>
       <!-- Grille révélée : nette, contrastée et mise en valeur sous la souris -->

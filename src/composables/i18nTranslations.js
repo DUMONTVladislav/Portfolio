@@ -11,7 +11,7 @@ export const messages = {
       themeAriaLight: 'Passer au thème sombre',
       themeAriaDark: 'Passer au thème clair',
       toggleLang: 'Passer en anglais (English)',
-      langSwitchAria: 'Changer la langue, langue actuelle : Français',
+      langSwitchAria: 'EN — Passer en anglais (langue actuelle : Français)',
       menuAria: 'Menu principal',
       skipToContent: 'Aller au contenu principal'
     },
@@ -187,7 +187,7 @@ export const messages = {
       themeAriaLight: 'Switch to dark theme',
       themeAriaDark: 'Switch to light theme',
       toggleLang: 'Switch to French (Français)',
-      langSwitchAria: 'Change language, current: English',
+      langSwitchAria: 'FR — Switch to French (current language: English)',
       menuAria: 'Main menu',
       skipToContent: 'Skip to main content'
     },
