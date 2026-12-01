@@ -20,6 +20,7 @@ const getFocusableElements = (container) => {
 let activeLockCount = 0
 let savedBodyOverflow = ''
 
+/** Verrouille le défilement du `body` avec compteur pour supporter les modales imbriquées. */
 export const lockScroll = () => {
   if (typeof document === 'undefined') return
   if (activeLockCount === 0) {
@@ -29,6 +30,7 @@ export const lockScroll = () => {
   activeLockCount++
 }
 
+/** Déverrouille le défilement du `body` lorsque la dernière modale active se ferme. */
 export const unlockScroll = () => {
   if (typeof document === 'undefined') return
   if (activeLockCount > 0) {
@@ -39,6 +41,14 @@ export const unlockScroll = () => {
   }
 }
 
+/**
+ * Piège la navigation clavier (`Tab` / `Shift+Tab`) dans `containerRef` lorsque `isOpen` est vrai,
+ * verrouille le scroll du document, restaure le focus à la fermeture et gère `Escape` si `onEscape` est fourni.
+ *
+ * @param {import('vue').Ref<HTMLElement | null>} containerRef
+ * @param {import('vue').MaybeRefOrGetter<boolean>} isOpen
+ * @param {{ isSuspended?: import('vue').MaybeRefOrGetter<boolean>, onEscape?: (e: KeyboardEvent) => void }} [options]
+ */
 export function useFocusTrap(containerRef, isOpen, options = {}) {
   const { isSuspended, onEscape } = options
   let previousFocusedElement = null

@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Émulateur de terminal interactif pour le jeu Candy Crush (`CandyCrushEngine`).
+ * Gère les entrées/sorties simulées, les raccourcis contextuels et le retour à la ligne
+ * des textes narratifs sans casser les grilles ASCII.
+ */
 import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { CandyCrushEngine } from '@/games/candy-crush/candyCrushEngine.js'
 import { useI18n } from '@/composables/useI18n.js'

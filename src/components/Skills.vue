@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Section Compétences (`#skills`) :
+ * - séparation entre cursus scolaire et apprentissage autodidacte,
+ * - recherche, filtrage par catégorie, tri et navigation croisée vers `#projects` via `nav-to-project`.
+ */
 import { ref, computed } from 'vue'
 import { useI18n } from '@/composables/useI18n.js'
 import { skills, projectLinks } from '@/data/skills.js'

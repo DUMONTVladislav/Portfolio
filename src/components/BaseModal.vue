@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Modale accessible réutilisable téléportée dans `<body>`.
+ * Gère le piège à focus, la restauration du focus, le verrouillage du scroll et la touche `Échap`.
+ * Variantes : `default` (slots `header`, défaut, `footer`) et `lightbox` (aperçu image plein écran).
+ */
 import { ref } from 'vue'
 import { useFocusTrap } from '@/composables/useFocusTrap.js'
 

@@ -1,4 +1,7 @@
 <script setup>
+/**
+ * Pied de page du portfolio : coordonnées, liens externes (GitHub, LinkedIn) et mentions légales.
+ */
 import { useI18n } from '@/composables/useI18n.js'
 
 const { t } = useI18n()

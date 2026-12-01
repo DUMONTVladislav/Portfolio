@@ -1,3 +1,7 @@
+/**
+ * Directive Vue `v-reveal` : anime l'apparition des éléments à l'entrée dans le viewport
+ * via `IntersectionObserver`. Accepte une option `{ delay?: number }` en millisecondes.
+ */
 export const vReveal = {
   mounted(el, binding) {
     el.classList.add('reveal-on-scroll')

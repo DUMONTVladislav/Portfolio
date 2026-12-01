@@ -1,4 +1,9 @@
 <script setup>
+/**
+ * Bannière d'alerte persistante placée sous la navbar.
+ * Met à jour `--alert-height` via `ResizeObserver` pour décaler les ancres et le contenu,
+ * et mémorise sa fermeture dans `localStorage` (`portfolio_alert_v1`).
+ */
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from '@/composables/useI18n.js';
 
